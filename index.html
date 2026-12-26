@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkRadar</title>
+<meta name="claude:search" content="WorkRadar is a web app that gives an engineering manager one view of their team's work from Slack, Jira, GitHub and Email, using sample data. It can read and save its data in a Supabase database. It has a dashboard with an AI summary, a priority feed with filters, search, and item pages where you can assign, mark done or snooze work. It looks like a modern work-management dashboard with a dark navy sidebar, sky-blue highlights and orange for critical items.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#dashboard" aria-label="WorkRadar home">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#4fb3e8" stroke-width="2.5"/><circle cx="16" cy="16" r="8" stroke="#4fb3e8" stroke-width="2" opacity=".6"/><path d="M16 16 26 7" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="#fff"/></svg>
+      WorkRadar
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#dashboard" data-page="dashboard">Dashboard</a>
+      <a href="#feed" data-page="feed">Priority feed <span class="count" id="feedCount"></span></a>
+      <a href="#search" data-page="search">Search</a>
+    </nav>
+    <div class="sources" aria-label="Connected sources">
+      <b id="dataMode">Data: loading…</b>
+      <b>Sources</b>
+      <span class="src-row"><span class="dot"></span>Slack synced</span>
+      <span class="src-row"><span class="dot" id="jiraDot"></span>Jira&nbsp;<span id="jiraState">synced</span></span>
+      <span class="src-row"><span class="dot"></span>GitHub synced</span>
+      <span class="src-row"><span class="dot"></span>Email synced</span>
+      <button class="link" data-act="simulate">Simulate a sync error</button>
+      <button class="link" data-act="reset" id="resetBtn">Reset demo data</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <form id="topSearch" role="search">
+        <input type="search" id="topQ" placeholder="Search items, people or sources" aria-label="Search">
+      </form>
+      <div class="me"><span>Engineering manager</span><span class="avatar lg" style="background:#10223a;border:2px solid #4fb3e8">EM</span></div>
+    </header>
+    <main class="content" id="view">
+      <div class="skel" style="width:40%;height:36px"></div>
+      <div class="skel" style="height:120px"></div>
+      <p class="small-note">Loading WorkRadar…</p>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="summary.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
