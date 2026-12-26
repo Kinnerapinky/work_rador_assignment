@@ -93,3 +93,26 @@ insert into work_items (id, title, description, source, ref, priority, status, a
 
 -- Check it worked: this should return 25
 select count(*) as work_items from work_items;
+
+select id, title, source, priority, status, assignee
+from work_items
+order by priority, created_at desc;
+
+select w.title, t.name as person, w.blocked_reason
+from work_items w
+join team_members t on t.id = w.assignee
+where w.status = 'blocked';
+
+select status, count(*) as items
+from work_items
+group by status;
+
+select title, source, priority, status
+from work_items
+where priority <= 1 and status <> 'done'
+order by priority;
+
+select title, source, priority, status
+from work_items
+where priority <= 1 and status <> 'done'
+order by priority;
